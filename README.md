@@ -1,14 +1,18 @@
 # Gmail Maintenance Tool
 
-A local Python script to scrape Gmail email metadata for analysis before deletion.
+A local Python script to scrape Gmail email metadata to aid in deleting emails from recent top senders.
+
+Note: This does NOT reduce image and video backup. For that, see [here](https://www.wikihow.com/Unsync-Google-Photos).
+
+This project is vibe-coded and tested on my own email.
 
 ## Features
 
 - Scrapes email metadata: sender, title (subject), size (including attachments), read status
-- Runs locally (no Google Cloud deployment needed)
+- Runs locally, but requires setting up Google Cloud with gmail access and an Oauth Consent test screen with your email as a test user. 
 - OAuth 2.0 authentication with token caching
 - Exports data to JSON for analysis
-- Read-only access (no deletion functionality yet)
+- Allows deletion of all emails from the top email senders.
 
 ## Setup Instructions
 
@@ -91,13 +95,17 @@ This will create a virtual environment and install all dependencies defined in `
 
 ### Basic Usage
 
-```python
-# Scrape all emails (default: 500 max)
-emails = scrape_emails()
+The first time you run the script, it will download your 500 most recent emails from gmail and summarize the top 20 senders by storage space used within those emails.
 
-# Scrape with custom parameters
-emails = scrape_emails(max_results=1000, query='is:unread')
-```
+On future runs, you will be asked if you want to repeat this step. If you choose `n`, it reloads the results of the previous run and goes immediately to the steps that follow.
+
+If you type `all` after the summary, it will download header information for ALL emails from those top twenty senders to give you a better idea how much space you will save if you delete them.
+
+If you type `delete` followed by the rank-order numbers from the list, it will preprae to delete all the emails from those senders whose numbers you provided. But it will again provide a summary of how many emails will be deleted and then ask you to type `DELETE` and then `YES` in all-caps before deleting the emails.
+
+Emails are not completely deleted -- they are moved to trash. To free up the storage space, you will need to go to gmail.com, go to Trash, select everything in the trash (be sure to click the link that specifies the full count of the items in the trash) and click the "DELETE FOREVER" link.
+
+This should help to free up gmail storage.
 
 ### Gmail Search Queries
 
